@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visit Taniti — Prototype</title>
+  <style>
+    :root{--gap:12px;--radius:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    body{margin:0;line-height:1.45}
+    header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;z-index:2}
+    .wrap{max-width:1100px;margin:0 auto;padding:12px}
+    nav a{margin-right:12px;text-decoration:none;color:#333;font-weight:600}
+    nav a.active{border-bottom:3px solid #333;padding-bottom:4px}
+    .grid{display:grid;gap:var(--gap)}
+    .cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{border:1px solid #e0e0e0;border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+    .img{width:100%;height:140px;border-radius:10px;background:linear-gradient(135deg,#e7e7e7,#f7f7f7);display:flex;align-items:center;justify-content:center;font-size:12px;color:#888}
+    .muted{color:#666}
+    .pill{display:inline-block;border:1px solid #ddd;border-radius:9999px;padding:4px 10px;margin:2px;font-size:12px}
+    .hero{display:grid;grid-template-columns:1fr;gap:var(--gap);padding:16px 0}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+    button, .btn{cursor:pointer;border:1px solid #333;background:#fff;border-radius:10px;padding:8px 12px;text-align:center;text-decoration:none;color:#111}
+    .alert{border:1px solid #ffce5a;background:#fff7e0;border-radius:var(--radius);padding:12px}
+    footer{border-top:1px solid #ddd;margin-top:24px}
+    h1,h2,h3{line-height:1.2}
+    @media(min-width:900px){.hero{grid-template-columns:1.2fr 2fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:800">Visit Taniti</div>
+        <nav>
+          <a href="#" data-page="home" class="active">Home</a>
+          <a href="#" data-page="plan">Plan</a>
+          <a href="#" data-page="do">Do</a>
+          <a href="#" data-page="go">Getting Around</a>
+          <a href="#" data-page="essentials">Essentials</a>
+          <a href="#" data-page="book">Book Now</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="page">
+      <div class="hero">
+        <div>
+          <h1>White-sand bays, rainforests, and an active volcano.</h1>
+          <p class="muted">Plan your perfect 5–7 day escape. Curated picks below.</p>
+          <div class="filters">
+            <span class="pill">Family</span>
+            <span class="pill">Guided</span>
+            <span class="pill">Under 4 hours</span>
+            <span class="pill">Unguided</span>
+          </div>
+        </div>
+        <div class="grid cards">
+          <div class="card">
+            <div class="img">Volcano • hero</div>
+            <h3>Volcano Rim Hike</h3>
+            <p class="muted">3 hrs • Guided • Moderate</p>
+            <a class="btn" data-link="detail-volcano" href="#">View</a>
+          </div>
+          <div class="card">
+            <div class="img">Rainforest • zip</div>
+            <h3>Rainforest Zipline</h3>
+            <p class="muted">2 hrs • Guided • Family</p>
+            <a class="btn" data-link="detail-zip" href="#">View</a>
+          </div>
+          <div class="card">
+            <div class="img">Yellow Leaf • beach</div>
+            <h3>Yellow Leaf Beach</h3>
+            <p class="muted">All day • Unguided • Easy</p>
+            <a class="btn" data-link="detail-beach" href="#">View</a>
+          </div>
+        </div>
+      </div>
+      <div class="alert">
+        <strong>Holiday Alerts:</strong> Taniti observes many national holidays. Some attractions and restaurants may close. These alerts appear on activity pages where relevant.
+      </div>
+    </section>
+
+    <section id="plan" class="page" hidden>
+      <h2>Plan your stay</h2>
+      <div class="grid cards">
+        <div class="card">
+          <div class="img">Lodging</div>
+          <h3>Stay</h3>
+          <p class="muted">Resort • Hotels • B&B • Hostels</p>
+          <p class="muted">All lodging types are regulated and inspected by the Tanitian government.</p>
+        </div>
+        <div class="card">
+          <div class="img">Calendar</div>
+          <h3>When to Visit</h3>
+          <p class="muted">Holidays • Weather • Events</p>
+          <p class="muted">Check for holiday closures; book ahead during peak dates.</p>
+        </div>
+      </div>
+      <div class="alert"><strong>Heads up:</strong> Holiday closures may affect tours and restaurants—see notices on activity pages.</div>
+    </section>
+
+    <section id="do" class="page" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Things to Do</h2>
+        <div>
+          <label class="muted">Filter:</label>
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="guided">Guided</option>
+            <option value="under4">Under 4 hours</option>
+            <option value="family">Family</option>
+            <option value="unguided">Unguided</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="do-list" class="grid cards"></div>
+      <div class="alert"><strong>Holiday Alerts:</strong> Some tours do not operate on national holidays.</div>
+    </section>
+
+    <section id="go" class="page" hidden>
+      <h2>Getting Around</h2>
+      <div class="grid cards">
+        <div class="card"><div class="img">Bus</div><h3>Public Buses</h3><p class="muted">Taniti City: 5 a.m. – 11 p.m. daily.</p></div>
+        <div class="card"><div class="img">Taxi</div><h3>Taxis</h3><p class="muted">Available in Taniti City.</p></div>
+        <div class="card"><div class="img">Car</div><h3>Rental Cars</h3>
+          <p class="muted">Desks near the airport arrivals hall.</p>
+          <p class="muted">Typical desk hours: 7 a.m.–9 p.m. (varies by operator). Book with partners.</p>
+        </div>
+        <div class="card"><div class="img">Bike</div><h3>Bikes</h3><p class="muted">Helmets required by law.</p></div>
+      </div>
+      <p class="muted">Note: Vehicle/tour bookings route to partner sites; transport is not purchased directly on this prototype.</p>
+    </section>
+
+    <section id="essentials" class="page" hidden>
+      <h2>Know Before You Go</h2>
+      <ul>
+        <li><strong>Power & Chargers (120V):</strong> U.S.-style 120V outlets. Most US chargers work without adapters.</li>
+        <li><strong>Currency:</strong> USD; many accept EUR & JPY; major credit cards widely accepted.</li>
+        <li><strong>Health:</strong> One hospital, several clinics; multilingual staff.</li>
+        <li><strong>Safety:</strong> Violent crime rare; watch for pickpocketing.</li>
+        <li><strong>Alcohol:</strong> No sales/service 12 a.m.–9 a.m.; drinking age 18 (loosely enforced).</li>
+        <li><strong>Language:</strong> English common among younger residents in city; less in rural areas.</li>
+      </ul>
+    </section>
+
+    <section id="book" class="page" hidden>
+      <h2>Book Now</h2>
+      <p class="muted">Select an experience to continue on a partner site. This site does not directly sell transport or tours.</p>
+      <div id="book-list" class="grid cards"></div>
+    </section>
+
+    <!-- Activity Details -->
+    <section id="detail-volcano" class="page" hidden>
+      <a href="#" data-page="do">← Back</a>
+      <h2>Volcano Rim Hike</h2>
+      <div class="img">Volcano trail</div>
+      <p class="muted">Duration: <strong>3 hours</strong> • Guided • Moderate</p>
+      <p>What to expect: Scenic rim path with overlooks; frequent stops for photos and geology briefings.</p>
+      <p>Bring: Water, sun protection, closed-toe shoes.</p>
+      <p>Getting there: Public bus to trailhead stop or rental car. Check holiday schedules.</p>
+      <a class="btn" href="#" onclick="alert('This would open a partner booking page.');return false;">Book with Partner</a>
+      <div class="alert" style="margin-top:12px"><strong>Holiday Alert:</strong> Tours may not run on national holidays.</div>
+    </section>
+
+    <section id="detail-zip" class="page" hidden>
+      <a href="#" data-page="do">← Back</a>
+      <h2>Rainforest Zipline</h2>
+      <div class="img">Zip canopy</div>
+      <p class="muted">2 hrs • Guided • Family-friendly</p>
+      <p>What to expect: A series of ziplines through the upper canopy with trained guides.</p>
+      <a class="btn" href="#" onclick="alert('This would open a partner booking page.');return false;">Book with Partner</a>
+      <div class="alert" style="margin-top:12px"><strong>Holiday Alert:</strong> May operate on limited schedule on holidays.</div>
+    </section>
+
+    <section id="detail-beach" class="page" hidden>
+      <a href="#" data-page="do">← Back</a>
+      <h2>Yellow Leaf Beach Day</h2>
+      <div class="img">Calm bay</div>
+      <p class="muted">All day • <strong>Unguided</strong> • Family • Easy access</p>
+      <p>What to expect: Gentle surf, white-sand arc around the bay, restrooms and cafés nearby.</p>
+      <p>Tips: Arrive early for shade. Bring reef-safe sunscreen and water.</p>
+      <a class="btn" href="#" onclick="alert('This would open a partner booking page for rentals or beach packages.');return false;">Book with Partner</a>
+      <div class="alert" style="margin-top:12px"><strong>Holiday Alert:</strong> Cafés and rentals may have reduced hours on holidays.</div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p class="muted">Prototype • Not final design • For educational use</p>
+  </footer>
+
+  <script>
+    const pages = [...document.querySelectorAll('.page')];
+
+    function show(pageId){
+      pages.forEach(p => p.hidden = p.id !== pageId);
+      document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.dataset.page === pageId));
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // Global handler for any [data-page] and [data-link] clicks (fixes Back)
+    document.addEventListener('click', function(e){
+      const el = e.target.closest('[data-page]');
+      if(el && el.dataset.page){
+        e.preventDefault();
+        show(el.dataset.page);
+      }
+      const link = e.target.closest('[data-link]');
+      if(link && link.dataset.link){
+        e.preventDefault();
+        show(link.dataset.link);
+      }
+    });
+
+    // Activities with consistent tags + descriptions
+    const activities = [
+      {name:'Volcano Rim Hike', tag:['guided','under4'], desc:'Scenic rim path with overlooks; guided geology briefings.'},
+      {name:'Rainforest Zipline', tag:['guided','under4','family'], desc:'Canopy zip experience with trained guides; great for families.'},
+      {name:'Yellow Leaf Beach Day', tag:['family','unguided'], desc:'Gentle surf and cafés nearby; bring shade and water.'},
+      {name:'Chartered Fishing', tag:['guided'], desc:'Half-day nearshore trip with local captain; gear provided.'},
+      {name:'Local History Museum', tag:[], desc:'Compact exhibits on island culture and the harbor.'}
+    ];
+
+    const doList = document.getElementById('do-list');
+    const bookList = document.getElementById('book-list');
+    const filter = document.getElementById('filter');
+
+    function prettyTag(t){ return t.replace('under4','Under 4 hours').replace('unguided','Unguided'); }
+
+    function renderCard(a){
+      const wrap = document.createElement('div');
+      wrap.className = 'card';
+      const img = document.createElement('div');
+      img.className = 'img';
+      img.textContent = a.name.split(' ')[0];
+      wrap.appendChild(img);
+      const h = document.createElement('h3');
+      h.textContent = a.name;
+      wrap.appendChild(h);
+      const p1 = document.createElement('p');
+      p1.className = 'muted';
+      p1.textContent = (a.tag.map(prettyTag).join(' • ')||'');
+      wrap.appendChild(p1);
+      const p2 = document.createElement('p');
+      p2.className = 'muted';
+      p2.textContent = a.desc;
+      wrap.appendChild(p2);
+      const btn = document.createElement('a');
+      btn.className = 'btn';
+      btn.href = '#';
+      btn.textContent = 'Book (Partner)';
+      btn.addEventListener('click', (ev)=>{ev.preventDefault(); alert('This would open a partner booking page.');});
+      wrap.appendChild(btn);
+      return wrap;
+    }
+
+    function renderLists(){
+      doList.innerHTML = '';
+      bookList.innerHTML = '';
+      const f = filter ? filter.value : 'all';
+      activities.forEach(a=>{
+        if(f==='all' || a.tag.includes(f)){
+          doList.appendChild(renderCard(a).cloneNode(true));
+          bookList.appendChild(renderCard(a));
+        }
+      });
+    }
+    if(filter){ filter.addEventListener('change', renderLists); }
+    renderLists();
+  </script>
+</body>
+</html>
